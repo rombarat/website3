@@ -3,10 +3,8 @@ import Base from '../layouts/Base.astro';
 import SeasonBoard from '../components/SeasonBoard.astro';
 import Icon from '../components/Icon.astro';
 import PhotoFrame from '../components/PhotoFrame.astro';
-import Hours from '../components/Hours.astro';
-import MapEmbed from '../components/MapEmbed.astro';
 import { CATEGORIES, REVIEWS } from '../data/content';
-import { BUSINESS, fullAddress, GOOGLE_MAPS_URL, WAZE_URL } from '../config';
+import { BUSINESS, HOURS, fullAddress, WAZE_URL } from '../config';
 
 const [featured, ...others] = [REVIEWS[0], REVIEWS[1], REVIEWS[2], REVIEWS[3], REVIEWS[4]];
 
@@ -159,40 +157,32 @@ const services = [
     </div>
   </section>
 
-  {/* שעות ואיך מגיעים */}
-  <section id="visit" class="scroll-mt-24 border-t border-line bg-white py-16 md:py-24" aria-labelledby="visit-title">
-    <div class="container-page">
-      <span class="eyebrow">בואו לבקר</span>
-      <h2 id="visit-title" class="mt-2 text-3xl md:text-[2.5rem]">שעות פתיחה ואיך מגיעים</h2>
-      <div class="mt-10 grid gap-10 lg:grid-cols-12">
-        <div class="lg:col-span-4">
-          <h3 class="flex items-center gap-2 font-sans text-xl font-bold text-pine"><Icon name="clock" size={22} class="text-moss" /> שעות פתיחה</h3>
-          <div class="mt-4"><Hours /></div>
-        </div>
-        <div class="lg:col-span-3">
-          <h3 class="flex items-center gap-2 font-sans text-xl font-bold text-pine"><Icon name="pin" size={22} class="text-moss" /> הכתובת</h3>
-          <p class="mt-4 font-serif text-2xl font-bold text-pine">{fullAddress}</p>
-          <p class="mt-1 text-lg">{BUSINESS.landmark}</p>
-          <div class="mt-5 flex flex-wrap gap-2">
-            <a href={WAZE_URL} target="_blank" rel="noopener" class="btn btn-pine !min-h-11 text-base"><Icon name="car" size={20} />ניווט ב-Waze</a>
-            <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener" class="btn btn-outline !min-h-11 text-base">Google Maps</a>
-          </div>
-          <ul class="mt-6 space-y-1">
-            {BUSINESS.phones.map((p) => (
-              <li>
-                <a href={`tel:${p.tel}`} class="inline-flex min-h-11 items-center gap-2 text-lg font-semibold text-pine hover:text-moss">
-                  <Icon name="phone" size={20} class="text-moss" />
-                  <span dir="ltr">{p.display}</span>
-                  <span class="text-base font-normal text-ink-soft">({p.label})</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div class="lg:col-span-5">
-          <MapEmbed />
+  {/* תקציר ביקור: הפרטים המלאים, המפה והשעות בעמוד צור קשר */}
+  <section class="border-t border-line bg-white py-16 md:py-20" aria-labelledby="visit-title">
+    <div class="container-page grid items-center gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <span class="eyebrow">בואו לבקר</span>
+        <h2 id="visit-title" class="mt-2 text-3xl md:text-[2.5rem]">{fullAddress}</h2>
+        <p class="mt-2 text-xl">{BUSINESS.landmark}</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="/contact/" class="btn btn-pine">שעות, מפה ודרכי הגעה <Icon name="arrow" size={20} /></a>
+          <a href={WAZE_URL} target="_blank" rel="noopener" class="btn btn-outline"><Icon name="car" size={20} />ניווט ב-Waze</a>
         </div>
       </div>
+      <dl class="grid gap-6 sm:grid-cols-3 lg:col-span-7">
+        <div class="plant-tag p-5 pt-6">
+          <dt class="flex items-center gap-2 font-bold text-moss"><Icon name="clock" size={20} />א׳–ה׳</dt>
+          <dd class="mt-1 font-serif text-2xl font-bold text-pine" dir="ltr">{HOURS[0].open}–{HOURS[0].close}</dd>
+        </div>
+        <div class="plant-tag p-5 pt-6">
+          <dt class="flex items-center gap-2 font-bold text-moss"><Icon name="clock" size={20} />שישי</dt>
+          <dd class="mt-1 font-serif text-2xl font-bold text-pine" dir="ltr">{HOURS[5].open}–{HOURS[5].close}</dd>
+        </div>
+        <div class="plant-tag p-5 pt-6">
+          <dt class="flex items-center gap-2 font-bold text-moss"><Icon name="phone" size={20} />טלפון</dt>
+          <dd class="mt-1"><a href={`tel:${BUSINESS.phones[0].tel}`} class="font-serif text-2xl font-bold text-pine hover:text-moss" dir="ltr">{BUSINESS.phones[0].display}</a></dd>
+        </div>
+      </dl>
     </div>
   </section>
 </Base>

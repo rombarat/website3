@@ -54,6 +54,7 @@ export const WAZE_URL = `https://waze.com/ul?q=${MAPS_QUERY}&navigate=yes`;
 export const NAV = [
   { href: '/', label: 'בית' },
   { href: '/nursery/', label: 'המשתלה' },
+  { href: '/seasons/', label: 'לוח העונות' },
   { href: '/garden/', label: 'הקמת גינה וייעוץ' },
   { href: '/flowers/', label: 'זרים ומשלוחים' },
   { href: '/about/', label: 'אודות' },

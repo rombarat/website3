@@ -13,11 +13,11 @@ const mainPhone = BUSINESS.phones[0];
       <Logo size={42} />
       <span class="flex flex-col leading-none">
         <span class="font-serif text-[1.375rem] font-bold text-pine">{BUSINESS.shortName}</span>
-        <span class="mt-1 text-[0.8125rem] font-semibold text-ink-soft">משתלה בחולון · מאז שנות ה-80</span>
+        <span class="mt-1 whitespace-nowrap text-[0.8125rem] font-semibold text-ink-soft">משתלה בחולון · מאז שנות ה-80</span>
       </span>
     </a>
 
-    <nav aria-label="ניווט ראשי" class="hidden lg:block">
+    <nav aria-label="ניווט ראשי" class="hidden xl:block">
       <ul class="flex items-center gap-1">
         {NAV.slice(1).map((item) => (
           <li>
@@ -43,7 +43,7 @@ const mainPhone = BUSINESS.phones[0];
       </a>
       <button
         type="button"
-        class="group inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-pine text-pine transition-colors hover:bg-sprout-soft lg:hidden"
+        class="group inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-pine text-pine transition-colors hover:bg-sprout-soft xl:hidden"
         aria-expanded="false"
         aria-controls="mobile-nav"
         data-menu-toggle
@@ -55,7 +55,7 @@ const mainPhone = BUSINESS.phones[0];
     </div>
   </div>
 
-  <nav id="mobile-nav" aria-label="ניווט ראשי" class="hidden border-t border-line bg-white lg:hidden" data-menu>
+  <nav id="mobile-nav" aria-label="ניווט ראשי" class="hidden border-t border-line bg-white xl:hidden" data-menu>
     <ul class="container-page flex flex-col py-3">
       {NAV.map((item) => (
         <li>

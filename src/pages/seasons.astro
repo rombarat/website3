@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import { MONTHS, jerusalemMonth } from '../data/seasons';
+import { waLink } from '../config';
+
+const SLUGS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+const buildMonth = jerusalemMonth();
+const seasons = [
+  { name: 'חורף', months: [11, 0, 1], intro: 'עונת הירקות העליים, הכרוביים והקטניות, ועונת השתילה של עצי פרי נשירים.' },
+  { name: 'אביב', months: [2, 3, 4], intro: 'הקרקע מתחממת: שותלים ירקות קיץ, פרחים צבעוניים ותבלינים ריחניים.' },
+  { name: 'קיץ', months: [5, 6, 7], intro: 'צמחים שאוהבים חום, השקיה מוקדמת בבוקר והכנה לעונה הבאה.' },
+  { name: 'סתיו', months: [8, 9, 10], intro: 'פותחים את עונת השתילה הגדולה. זה הזמן הטוב ביותר לעצים ולשיחים.' },
+];
+const groups = [
+  { key: 'vegetables', label: 'בגינת הירק', icon: 'spade' },
+  { key: 'flowers', label: 'פרחי העונה', icon: 'flower' },
+  { key: 'herbs', label: 'צמחי תבלין', icon: 'leaf' },
+] as const;
+---
+<Base
+  title="לוח עונות: מה שותלים בכל חודש"
+  description="לוח עונות לגינה במישור החוף ממשתלת הגבעה הירוקה בחולון: מה שותלים בכל חודש בגינת הירק, אילו פרחי עונה ואילו צמחי תבלין, עם טיפ לכל חודש."
+>
+  <PageHeader
+    eyebrow="לוח העונות"
+    title="מה שותלים בכל חודש"
+    lead="לוח השתילה של המשתלה לגינה ביתית באזור חולון ומישור החוף: ירקות, פרחי עונה וצמחי תבלין, חודש אחרי חודש. בשנה חמה או קרה מהרגיל אפשר להקדים או לאחר בכמה שבועות."
+    art="herbs"
+  />
+
+  <nav aria-label="קפיצה לחודש" class="sticky top-[4.5rem] z-30 border-b border-line bg-mist/95 backdrop-blur">
+    <ul class="container-page flex snap-x gap-1.5 overflow-x-auto py-3">
+      {MONTHS.map((m) => (
+        <li class="snap-start">
+          <a
+            href={`#${SLUGS[m.index]}`}
+            data-month-link={m.index}
+            class="relative flex h-11 min-w-[3.6rem] items-center justify-center rounded-full border border-line bg-white px-3 text-[0.9375rem] font-semibold text-ink transition-colors hover:border-moss hover:text-pine"
+          >
+            {m.short}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="container-page py-12 md:py-16">
+    {seasons.map((season) => (
+      <section class="mt-6 first:mt-0" aria-labelledby={`season-${season.name}`}>
+        <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b-2 border-pine pb-3 pt-8">
+          <h2 id={`season-${season.name}`} class="text-[2.25rem] md:text-[2.75rem]">{season.name}</h2>
+          <p class="text-lg text-ink-soft">{season.intro}</p>
+        </div>
+        <div class="mt-6 grid gap-6">
+          {season.months.map((i) => {
+            const m = MONTHS[i];
+            return (
+              <article id={SLUGS[i]} data-month-card={i} class="plant-tag scroll-mt-40 p-6 pt-7 md:p-8" aria-labelledby={`${SLUGS[i]}-title`}>
+                <div class="flex flex-wrap items-center gap-3">
+                  <h3 id={`${SLUGS[i]}-title`} class="text-[2rem] md:text-[2.5rem]">{m.name}</h3>
+                  <span data-now-badge hidden={i !== buildMonth} class="inline-flex items-center gap-1.5 rounded-full bg-bloom px-3 py-1 text-sm font-bold text-white">
+                    החודש
+                  </span>
+                </div>
+                <div class="mt-5 grid gap-6 md:grid-cols-3">
+                  {groups.map((g) => (
+                    <div>
+                      <h4 class="flex items-center gap-2 font-sans text-lg font-bold text-moss"><Icon name={g.icon} size={22} />{g.label}</h4>
+                      <ul class="mt-2 flex flex-wrap gap-1.5">
+                        {m[g.key].map((item) => (
+                          <li class="rounded-full bg-sprout-soft px-3 py-1 font-serif text-[1.0625rem] text-pine">{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+                <p class="mt-5 flex gap-3 rounded-lg border-s-4 border-clay bg-mist p-4 text-[1.0625rem]">
+                  <Icon name="leaf" size={22} class="mt-0.5 shrink-0 text-moss" />
+                  <span><strong class="text-pine">הטיפ של {m.name}:</strong> {m.tip}</span>
+                </p>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <section class="container-page pb-20 md:pb-24" aria-labelledby="ask-title">
+    <div class="on-dark grid gap-6 rounded-xl bg-pine p-8 text-white md:grid-cols-[1fr_auto] md:items-center md:p-12">
+      <div>
+        <h2 id="ask-title" class="text-3xl text-white">לא בטוחים מה לשתול אצלכם?</h2>
+        <p class="mt-3 max-w-2xl text-lg text-white/90">כל גינה ומרפסת שונה. ספרו לנו כמה שמש יש ומה הייתם רוצים לגדל, ונמליץ מה יצליח עכשיו.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href={waLink('שלום, אשמח להמלצה מה לשתול עכשיו')} target="_blank" rel="noopener" class="btn btn-light"><Icon name="whatsapp" size={20} />שאלו בוואטסאפ</a>
+        <a href="/garden/" class="btn border-2 border-white text-white hover:bg-white hover:text-pine">הקמת גינה וייעוץ</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // סימון החודש הנוכחי לפי שעון ישראל (גם אם האתר נבנה בחודש אחר)
+  const month = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jerusalem', month: 'numeric' }).format(new Date())) - 1;
+  document.querySelectorAll<HTMLElement>('[data-month-card]').forEach((card) => {
+    const badge = card.querySelector<HTMLElement>('[data-now-badge]');
+    if (badge) badge.hidden = Number(card.dataset.monthCard) !== month;
+  });
+  document.querySelectorAll<HTMLElement>('[data-month-link]').forEach((a) => {
+    const now = Number(a.dataset.monthLink) === month;
+    a.classList.toggle('!bg-pine', now);
+    a.classList.toggle('!text-white', now);
+    a.classList.toggle('!border-pine', now);
+    if (now) a.setAttribute('aria-current', 'date');
+    else a.removeAttribute('aria-current');
+  });
+</script>

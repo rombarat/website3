@@ -90,8 +90,8 @@ const groups = [
       ))}
 
       <div class="mt-7 flex flex-wrap gap-3">
-        <a href="#visit" class="btn btn-bloom">
-          בואו לבחור שתילים
+        <a href="/seasons/" class="btn btn-bloom">
+          ללוח העונות המלא
           <Icon name="arrow" size={20} />
         </a>
         <a href={waLink('שלום, יש לי שאלה על שתילה בעונה הזו')} target="_blank" rel="noopener" class="btn btn-outline">
@@ -129,7 +129,10 @@ const groups = [
   {/* סרגל חודשים */}
   <div class="border-t border-line bg-mist">
     <div class="container-page py-4">
-      <p id="months-label" class="mb-2 text-[0.9375rem] font-semibold text-ink-soft">לוח השנה: בחרו חודש כדי לראות מה שותלים בו</p>
+      <div class="mb-2 flex flex-wrap items-baseline justify-between gap-x-4">
+        <p id="months-label" class="text-[0.9375rem] font-semibold text-ink-soft">לוח השנה: בחרו חודש כדי לראות מה שותלים בו</p>
+        <a href="/seasons/" class="link inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem]">כל החודשים בעמוד אחד <Icon name="arrow" size={16} /></a>
+      </div>
       <ul class="-mx-1 flex snap-x gap-1.5 overflow-x-auto px-1 pb-1" aria-labelledby="months-label">
         {MONTHS.map((m) => (
           <li class="snap-start">
