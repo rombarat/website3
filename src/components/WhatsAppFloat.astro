@@ -2,6 +2,7 @@
 import Icon from './Icon.astro';
 import { waLink } from '../config';
 ---
+<aside aria-label="יצירת קשר מהירה">
 <a
   href={waLink('שלום, הגעתי מהאתר של משתלת הגבעה הירוקה ואשמח לעזרה')}
   target="_blank"
@@ -12,3 +13,4 @@ import { waLink } from '../config';
   <Icon name="whatsapp" size={26} />
   <span class="hidden text-base font-bold md:inline">וואטסאפ</span>
 </a>
+</aside>

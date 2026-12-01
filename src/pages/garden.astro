@@ -53,9 +53,9 @@ const interests = ['ייעוץ בלבד', 'הקמת גינה חדשה', 'חיד�
           ממלאים כמה פרטים, ולחיצה על הכפתור פותחת וואטסאפ עם הודעה מוכנה אלינו. הפרטים לא נשמרים באתר.
         </p>
         <p class="mt-4 text-lg">
-          מעדיפים לדבר?
-          <a href={`tel:${BUSINESS.phones[1].tel}`} class="link"><span dir="ltr">{BUSINESS.phones[1].display}</span></a>
-          או
+          מעדיפים לדבר?{' '}
+          <a href={`tel:${BUSINESS.phones[1].tel}`} class="link"><span dir="ltr">{BUSINESS.phones[1].display}</span></a>{' '}
+          או{' '}
           <a href={`tel:${BUSINESS.phones[0].tel}`} class="link"><span dir="ltr">{BUSINESS.phones[0].display}</span></a>
         </p>
         <PhotoFrame photo={6} fallback="herbs" caption="אדניות ותבלינים" aspect="4/3" class="mt-8 hidden max-w-sm rotate-[-1deg] lg:block" sizes="380px" />

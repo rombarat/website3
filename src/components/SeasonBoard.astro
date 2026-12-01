@@ -14,8 +14,8 @@ const groups = [
 ] as const;
 ---
 <section class="relative overflow-hidden border-b border-line bg-white" aria-labelledby="hero-title" data-season-board data-build-month={buildMonth}>
-  <!-- ענף דקורטיבי בפינה -->
-  <svg class="pointer-events-none absolute -top-6 end-0 hidden w-64 text-sprout lg:block" viewBox="0 0 200 160" aria-hidden="true" focusable="false">
+  {/* ענף דקורטיבי בפינה */}
+  <svg class="pointer-events-none absolute -top-10 end-0 hidden w-48 text-sprout xl:block" viewBox="0 0 200 160" aria-hidden="true" focusable="false">
     <g fill="currentColor"><path d="M200 10C150 30 110 60 70 120" fill="none" stroke="#c9dbbf" stroke-width="2"/><ellipse cx="170" cy="16" rx="20" ry="8" transform="rotate(-25 170 16)"/><ellipse cx="140" cy="40" rx="20" ry="8" transform="rotate(-40 140 40)"/><ellipse cx="128" cy="22" rx="16" ry="7" transform="rotate(10 128 22)"/><ellipse cx="108" cy="66" rx="20" ry="8" transform="rotate(-50 108 66)"/><ellipse cx="96" cy="48" rx="15" ry="6" transform="rotate(5 96 48)"/><ellipse cx="82" cy="96" rx="18" ry="7" transform="rotate(-60 82 96)"/></g>
   </svg>
 
@@ -101,8 +101,8 @@ const groups = [
       </div>
     </div>
 
-    <aside class="flex flex-col gap-6 lg:col-span-4 lg:pt-16" aria-label="על המשתלה">
-      <PhotoFrame photo={1} fallback="nursery" caption="במשתלה, הלוחמים 47" captionMeta="חולון" eager aspect="4/3" sizes="(min-width: 1024px) 380px, 92vw" class="max-w-md rotate-[-1.2deg] max-lg:mx-auto" />
+    <div class="flex flex-col gap-6 lg:col-span-4 lg:pt-16">
+      <PhotoFrame photo={1} fallback="nursery" caption="הלוחמים 47" captionMeta="חולון" eager aspect="4/3" sizes="(min-width: 1024px) 380px, 92vw" class="max-w-md rotate-[-1.2deg] max-lg:mx-auto" />
       <div class="max-w-md rounded-lg border border-line bg-mist p-5 max-lg:mx-auto max-lg:w-full">
         <p class="flex items-center gap-2 font-serif text-3xl font-bold text-pine">
           {BUSINESS.rating.value}
@@ -118,15 +118,15 @@ const groups = [
         <Icon name="globe" size={24} class="mt-1 shrink-0 text-moss" />
         <p class="text-base">
           <strong class="text-pine">שירות גם באנגלית וברוסית</strong><br />
-          <span lang="en" dir="ltr" class="text-ink-soft">We speak English</span>
+          <span lang="en" dir="ltr" class="inline-block whitespace-nowrap text-ink-soft">We speak English</span>
           <span aria-hidden="true" class="text-line"> · </span>
-          <span lang="ru" dir="ltr" class="text-ink-soft">Говорим по-русски</span>
+          <span lang="ru" dir="ltr" class="inline-block whitespace-nowrap text-ink-soft">Говорим по-русски</span>
         </p>
       </div>
-    </aside>
+    </div>
   </div>
 
-  <!-- סרגל חודשים -->
+  {/* סרגל חודשים */}
   <div class="border-t border-line bg-mist">
     <div class="container-page py-4">
       <p id="months-label" class="mb-2 text-[0.9375rem] font-semibold text-ink-soft">לוח השנה: בחרו חודש כדי לראות מה שותלים בו</p>
