@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import PhotoFrame from '../components/PhotoFrame.astro';
+import { BUSINESS } from '../config';
+import { REVIEWS } from '../data/content';
+
+const pick = (name: string) => REVIEWS.find((r) => r.name === name)!;
+const quotes = [pick('אורנה ש.'), pick('Guy Y.'), pick('Yana G.')];
+
+// מה הלקוחות מתארים שוב ושוב בביקורות, בלי להמציא היסטוריה
+const values = [
+  { icon: 'chat', title: 'שירות אישי וסבלני', text: 'עונים על כל שאלה, גם כשהיא לא הראשונה. אפשר להתקשר ולשאול גם אחרי הקנייה.' },
+  { icon: 'leaf', title: 'לפי העונה', text: 'ממליצים על מה שבאמת יצליח עכשיו, באקלים של חולון ובתנאים של הבית שלכם.' },
+  { icon: 'pot', title: 'עזרה מעשית', text: 'שותלים לכם בכדים ובאדניות שבחרתם, ועוזרים להעמיס את השקים לרכב.' },
+  { icon: 'globe', title: 'בשפה שלכם', text: 'שירות בעברית, באנגלית וברוסית.' },
+] as const;
+---
+<Base
+  title="אודות: משתלה משפחתית בחולון מאז שנות ה-80"
+  description="משתלת הגבעה הירוקה היא משתלה משפחתית בחולון, מול משרד הרישוי, שנוסדה באמצע שנות ה-80. צמחים ומתנות בליווי שירות אדיב."
+>
+  <PageHeader
+    eyebrow="אודות"
+    title="משתלה משפחתית, מאז אמצע שנות ה-80"
+    lead={`הגבעה הירוקה נוסדה באמצע שנות ה-80, ומאז היא כאן, ב${BUSINESS.street} ב${BUSINESS.city}, ${BUSINESS.landmark}.`}
+  />
+
+  <section class="container-page grid gap-12 py-14 md:py-20 lg:grid-cols-12" aria-labelledby="story-title">
+    <div class="lg:col-span-7">
+      <h2 id="story-title" class="text-3xl md:text-[2.25rem]">צמחים ומתנות בליווי שירות אדיב</h2>
+      <!--
+        TODO: הסיפור המשפחתי מבעלי המשתלה. מי הקים, מתי בדיוק, מי עובד היום במשתלה, ורגעים מיוחדים לאורך השנים.
+        לא להמציא שמות או אירועים. לעדכן רק לפי מה שבעלי המשתלה מספרים.
+      -->
+      <div class="prose-he mt-5 text-lg">
+        <p>
+          במשתלה תמצאו את כל פרחי העונה, צמחי בר וצמחי חוץ, עצי פרי וחנות פרחים, כדים ואדניות, חומרי דשן, ודשא מוכן בהזמנה.
+          לצד המכירה אנחנו מקימים גינות ונותנים ייעוץ, מעצבים זרים ואירועים ושולחים משלוחים.
+        </p>
+        <p>
+          אבל מה שהלקוחות שלנו מזכירים הכי הרבה הוא לא המבחר, אלא השירות. אנשים כותבים על הצוות בשמות, על הסבלנות לשאלות,
+          ועל העזרה הקטנה שעושה את ההבדל, כמו להכניס שקי טוף לרכב כשיש תינוק על הידיים.
+        </p>
+      </div>
+      <blockquote class="mt-8 border-s-4 border-clay ps-5 font-serif text-2xl leading-snug text-pine">
+        <p>״{BUSINESS.tagline}. הגבעה הירוקה נוסדה באמצע שנות ה-80.״</p>
+        <footer class="mt-2 font-sans text-base font-bold text-moss">מתוך דברי המשתלה</footer>
+      </blockquote>
+    </div>
+    <div class="lg:col-span-5">
+      <!-- TODO: תמונה עדכנית של בעלי המשתלה והצוות -->
+      <PhotoFrame photo={8} fallback="nursery" caption="המשתלה" captionMeta="חולון" aspect="4/3" class="mx-auto max-w-md rotate-[-1deg]" sizes="(min-width: 1024px) 440px, 92vw" />
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-white py-14 md:py-20" aria-labelledby="values-title">
+    <div class="container-page">
+      <h2 id="values-title" class="text-3xl md:text-[2.25rem]">מה חשוב לנו</h2>
+      <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {values.map((v) => (
+          <li class="plant-tag p-6 pt-7">
+            <span class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-sprout-soft text-moss"><Icon name={v.icon} size={30} /></span>
+            <h3 class="mt-4 text-2xl">{v.title}</h3>
+            <p class="mt-2 text-[1.0625rem]">{v.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="container-page py-14 md:py-20" aria-labelledby="said-title">
+    <h2 id="said-title" class="text-3xl md:text-[2.25rem]">במילים של הלקוחות</h2>
+    <ul class="mt-10 grid gap-8 md:grid-cols-3">
+      {quotes.map((r) => (
+        <li>
+          <figure class="border-s-4 border-sprout ps-5">
+            <blockquote class="font-serif text-xl leading-snug text-pine"><p>״{r.text}״</p></blockquote>
+            <figcaption class="mt-2 font-bold text-moss">{r.name}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

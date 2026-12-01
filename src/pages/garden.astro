@@ -1,0 +1,217 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import PhotoFrame from '../components/PhotoFrame.astro';
+import { BUSINESS } from '../config';
+
+const steps = [
+  { icon: 'chat', title: 'שיחה', text: 'מספרים לנו מה יש לכם ומה הייתם רוצים: חצר, מרפסת, גג או כמה אדניות. אפשר בטלפון, בוואטסאפ או כשקופצים למשתלה.' },
+  { icon: 'pin', title: 'הגעה לשטח', text: 'מגיעים לראות את המקום: כמה שמש יש, איך הקרקע, מאיפה מגיעים המים ואיך אתם משתמשים בשטח.' },
+  { icon: 'doc', title: 'הצעה', text: 'מקבלים הצעה מסודרת: אילו צמחים, כלים וחומרים, ומה העבודה כוללת. בלי הפתעות.' },
+  { icon: 'spade', title: 'שתילה', text: 'שותלים, מסדרים ומסבירים איך לטפל, כדי שהגינה תמשיך לגדול יפה גם אחרינו.' },
+] as const;
+
+const interests = ['ייעוץ בלבד', 'הקמת גינה חדשה', 'חידוש גינה קיימת', 'אדניות ועציצים במרפסת', 'דשא מוכן', 'דשא סינטטי'];
+---
+<Base
+  title="הקמת גינה וייעוץ בחולון"
+  description="הקמת גינה וייעוץ גינון ממשתלת הגבעה הירוקה בחולון: שיחה, הגעה לשטח, הצעה מסודרת ושתילה. לחצר, למרפסת, לגג ולאדניות. שלחו בקשה בוואטסאפ."
+>
+  <PageHeader
+    eyebrow="הקמת גינה וייעוץ"
+    title="גינה שמתאימה לכם, מהשתיל הראשון"
+    lead="אנחנו מקימים גינות ונותנים ייעוץ לחצרות, למרפסות ולגגות. מתאימים צמחים לשמש, לצל ולזמן שיש לכם, ושותלים בעצמנו."
+    art="garden"
+  >
+    <a href="#request" class="btn btn-bloom mt-6">לבקשת ייעוץ <Icon name="arrow" size={20} /></a>
+  </PageHeader>
+
+  <section class="container-page py-14 md:py-20" aria-labelledby="process-title">
+    <span class="eyebrow">איך זה עובד</span>
+    <h2 id="process-title" class="mt-2 text-3xl md:text-[2.5rem]">ארבעה שלבים פשוטים</h2>
+    <ol class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {steps.map((s, i) => (
+        <li class="plant-tag relative p-6 pt-7">
+          <span class="font-serif text-4xl font-bold leading-none text-clay" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="mt-4 flex items-center gap-2 text-2xl">
+            <Icon name={s.icon} size={24} class="text-moss" />
+            <span><span class="sr-only">שלב {i + 1}: </span>{s.title}</span>
+          </h3>
+          <p class="mt-2 text-[1.0625rem]">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="request" class="scroll-mt-24 border-t border-line bg-white py-14 md:py-20" aria-labelledby="form-title">
+    <div class="container-page grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <span class="eyebrow">בקשת ייעוץ</span>
+        <h2 id="form-title" class="mt-2 text-3xl md:text-[2.5rem]">ספרו לנו על הגינה</h2>
+        <p class="mt-4 text-lg">
+          ממלאים כמה פרטים, ולחיצה על הכפתור פותחת וואטסאפ עם הודעה מוכנה אלינו. הפרטים לא נשמרים באתר.
+        </p>
+        <p class="mt-4 text-lg">
+          מעדיפים לדבר?
+          <a href={`tel:${BUSINESS.phones[1].tel}`} class="link"><span dir="ltr">{BUSINESS.phones[1].display}</span></a>
+          או
+          <a href={`tel:${BUSINESS.phones[0].tel}`} class="link"><span dir="ltr">{BUSINESS.phones[0].display}</span></a>
+        </p>
+        <PhotoFrame photo={6} fallback="herbs" caption="אדניות ותבלינים" aspect="4/3" class="mt-8 hidden max-w-sm rotate-[-1deg] lg:block" sizes="380px" />
+      </div>
+
+      <form class="grid gap-6 lg:col-span-8" novalidate data-wa-form>
+        <div role="alert" class="hidden rounded-lg border-2 border-bloom bg-white p-4" data-error-summary tabindex="-1">
+          <p class="font-bold text-bloom-dark">כדי לשלוח, צריך לתקן:</p>
+          <ul class="mt-1 list-disc ps-6" data-error-list></ul>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div class="field">
+            <label for="f-name">שם מלא <span aria-hidden="true" class="text-bloom">*</span></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err" />
+            <p id="f-name-err" class="error hidden"></p>
+          </div>
+          <div class="field">
+            <label for="f-phone">טלפון <span aria-hidden="true" class="text-bloom">*</span></label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" class="text-end" required aria-describedby="f-phone-err" />
+            <p id="f-phone-err" class="error hidden"></p>
+          </div>
+          <div class="field">
+            <label for="f-area">עיר או שכונה</label>
+            <input id="f-area" name="area" type="text" autocomplete="address-level2" />
+          </div>
+          <div class="field">
+            <label for="f-type">סוג השטח</label>
+            <select id="f-type" name="type">
+              <option value="">בחרו</option>
+              <option>חצר פרטית</option>
+              <option>מרפסת</option>
+              <option>גג</option>
+              <option>גינה משותפת בבניין</option>
+              <option>אחר</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-size">גודל משוער</label>
+            <select id="f-size" name="size">
+              <option value="">בחרו</option>
+              <option>עד 10 מ״ר</option>
+              <option>10–30 מ״ר</option>
+              <option>30–100 מ״ר</option>
+              <option>מעל 100 מ״ר</option>
+              <option>לא בטוח/ה</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-time">מתי נוח שנחזור אליכם?</label>
+            <select id="f-time" name="time">
+              <option value="">לא משנה</option>
+              <option>בבוקר</option>
+              <option>בצהריים</option>
+              <option>אחר הצהריים</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend class="font-bold text-pine">מה מעניין אתכם? <span class="font-normal text-ink-soft">(אפשר לסמן כמה)</span></legend>
+          <div class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {interests.map((x, i) => (
+              <label class="flex min-h-12 items-center gap-3 rounded-lg border-[1.5px] border-line bg-white px-3 transition-colors hover:border-moss has-[:checked]:border-moss has-[:checked]:bg-sprout-soft">
+                <input type="checkbox" name="interest" value={x} id={`f-int-${i}`} class="h-5 w-5 shrink-0 accent-[#3f6b34]" />
+                <span>{x}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="f-notes">עוד משהו שחשוב לדעת?</label>
+          <p id="f-notes-hint" class="hint mb-1.5">למשל: כמה שמש יש, מה קיים היום, צמחים שאתם אוהבים</p>
+          <textarea id="f-notes" name="notes" aria-describedby="f-notes-hint"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <button type="submit" class="btn btn-bloom">
+            <Icon name="whatsapp" size={20} />
+            שליחת הבקשה בוואטסאפ
+          </button>
+          <p class="text-[0.9375rem] text-ink-soft">נפתח בוואטסאפ, ושם לוחצים "שליחה".</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { waLink } from '../config';
+  const form = document.querySelector<HTMLFormElement>('[data-wa-form]');
+  if (form) {
+    const summary = form.querySelector<HTMLElement>('[data-error-summary]')!;
+    const list = form.querySelector<HTMLElement>('[data-error-list]')!;
+
+    const setError = (input: HTMLInputElement, msg: string) => {
+      const err = document.getElementById(`${input.id}-err`)!;
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      err.textContent = msg;
+      err.classList.toggle('hidden', !msg);
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') ?? '').trim();
+      const phone = String(data.get('phone') ?? '').trim();
+      const errors: [HTMLInputElement, string][] = [];
+      const nameEl = form.querySelector<HTMLInputElement>('#f-name')!;
+      const phoneEl = form.querySelector<HTMLInputElement>('#f-phone')!;
+      setError(nameEl, '');
+      setError(phoneEl, '');
+      if (name.length < 2) errors.push([nameEl, 'נא למלא שם']);
+      if (phone.replace(/\D/g, '').length < 9) errors.push([phoneEl, 'נא למלא מספר טלפון תקין']);
+
+      if (errors.length) {
+        list.innerHTML = '';
+        errors.forEach(([el, msg]) => {
+          setError(el, msg);
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = `#${el.id}`;
+          a.textContent = msg;
+          a.className = 'underline';
+          li.append(a);
+          list.append(li);
+        });
+        summary.classList.remove('hidden');
+        summary.focus();
+        return;
+      }
+      summary.classList.add('hidden');
+
+      const line = (label: string, value: string) => (value ? `${label}: ${value}` : '');
+      const interests = data.getAll('interest').map(String).join(', ');
+      const text = [
+        'שלום, אשמח לייעוץ להקמת גינה (נשלח מהאתר)',
+        '',
+        line('שם', name),
+        line('טלפון', phone),
+        line('אזור', String(data.get('area') ?? '').trim()),
+        line('סוג השטח', String(data.get('type') ?? '')),
+        line('גודל משוער', String(data.get('size') ?? '')),
+        line('מה מעניין אותי', interests),
+        line('זמן נוח לחזרה', String(data.get('time') ?? '')),
+        line('הערות', String(data.get('notes') ?? '').trim()),
+      ]
+        .filter((l, i) => l || i === 1)
+        .join('\n');
+
+      const url = waLink(text);
+      // בלי 'noopener' בפרמטרים, כי אז window.open תמיד מחזיר null
+      const win = window.open(url, '_blank');
+      if (win) win.opener = null;
+      else window.location.href = url;
+    });
+  }
+</script>

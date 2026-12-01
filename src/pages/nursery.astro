@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import PhotoFrame from '../components/PhotoFrame.astro';
+import { CATEGORIES } from '../data/content';
+import { BUSINESS, waLink } from '../config';
+---
+<Base
+  title="המשתלה: פרחי עונה, צמחים, עצי פרי וכדים"
+  description="מה יש במשתלת הגבעה הירוקה בחולון: פרחי עונה, צמחי חוץ, צמחי בר, עצי פרי, סוקולנטים וקקטוסים, כדים ואדניות, דשא מוכן ודשא סינטטי, דשנים וחומרי גינון."
+>
+  <PageHeader
+    eyebrow="המשתלה"
+    title="מה תמצאו במשתלה"
+    lead="כל פרחי העונה, צמחים לגינה ולמרפסת, עצי פרי, כלים ואדניות וכל מה שצריך כדי שהם יגדלו יפה. המבחר מתחלף עם העונות, אז הכי טוב לקפוץ לראות, או לשאול אותנו בטלפון."
+    art="nursery"
+  />
+
+  <section class="container-page py-14 md:py-20" aria-label="קטגוריות המשתלה">
+    <nav aria-label="קפיצה לקטגוריה" class="mb-10">
+      <ul class="flex flex-wrap gap-2">
+        {CATEGORIES.map((c) => (
+          <li>
+            <a href={`#${c.id}`} class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-4 text-base font-semibold text-pine transition-colors hover:border-moss hover:bg-sprout-soft">
+              <Icon name={c.icon} size={18} class="text-moss" />
+              {c.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      {CATEGORIES.map((c, i) => (
+        <>
+          <article id={c.id} class="plant-tag scroll-mt-28 p-6 pt-7 md:p-8 md:pt-9">
+            <div class="flex items-center gap-4">
+              <span class="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-sprout-soft text-moss">
+                <Icon name={c.icon} size={36} />
+              </span>
+              <h2 class="text-[1.75rem]">{c.title}</h2>
+            </div>
+            <p class="mt-4 text-lg">{c.description}</p>
+            {c.id === 'lawn' && (
+              <a href={`tel:${BUSINESS.phones[0].tel}`} class="link mt-4 inline-flex min-h-11 items-center gap-2">
+                <Icon name="phone" size={18} />
+                להזמנת דשא מוכן: <span dir="ltr">{BUSINESS.phones[0].display}</span>
+              </a>
+            )}
+          </article>
+          {i === 1 && <PhotoFrame photo={4} fallback="tree" caption="מהמשתלה" aspect="3/2" class="self-center md:col-span-2 md:mx-auto md:w-2/3 lg:w-1/2" sizes="(min-width: 1024px) 560px, 92vw" />}
+          {i === 5 && <PhotoFrame photo={5} fallback="succulents" caption="מהמשתלה" aspect="3/2" class="self-center md:col-span-2 md:mx-auto md:w-2/3 lg:w-1/2" sizes="(min-width: 1024px) 560px, 92vw" />}
+        </>
+      ))}
+    </div>
+  </section>
+
+  <section class="container-page" aria-labelledby="help-title">
+    <div class="on-dark grid gap-6 rounded-xl bg-pine p-8 text-white md:grid-cols-[1fr_auto] md:items-center md:p-12">
+      <div>
+        <h2 id="help-title" class="text-3xl text-white">לא בטוחים מה מתאים לכם?</h2>
+        <p class="mt-3 max-w-2xl text-lg text-white/90">
+          ספרו לנו איפה הצמח יעמוד, כמה שמש יש שם וכמה זמן יש לכם לטפל בו, ונמליץ על מה שיצליח. אפשר גם להביא כד או אדנית ולבקש שנשתול בהם.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href={waLink('שלום, אשמח להמלצה על צמחים')} target="_blank" rel="noopener" class="btn btn-light"><Icon name="whatsapp" size={20} />שאלו בוואטסאפ</a>
+        <a href={`tel:${BUSINESS.phones[0].tel}`} class="btn border-2 border-white text-white hover:bg-white hover:text-pine"><Icon name="phone" size={20} /><span dir="ltr">{BUSINESS.phones[0].display}</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
