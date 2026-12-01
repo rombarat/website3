@@ -1,0 +1,193 @@
+---
+// "מה פורח עכשיו": לוח עונות שמציג את החודש הנוכחי לפי שעון ישראל.
+// בזמן הבנייה מוצג החודש של יום הבנייה, וסקריפט קטן מעדכן לחודש האמיתי בדפדפן.
+import Icon from './Icon.astro';
+import PhotoFrame from './PhotoFrame.astro';
+import { MONTHS, jerusalemMonth } from '../data/seasons';
+import { BUSINESS, waLink } from '../config';
+
+const buildMonth = jerusalemMonth();
+const groups = [
+  { key: 'vegetables', label: 'בגינת הירק', icon: 'spade' },
+  { key: 'flowers', label: 'פרחי העונה', icon: 'flower' },
+  { key: 'herbs', label: 'צמחי תבלין', icon: 'leaf' },
+] as const;
+---
+<section class="relative overflow-hidden border-b border-line bg-white" aria-labelledby="hero-title" data-season-board data-build-month={buildMonth}>
+  <!-- ענף דקורטיבי בפינה -->
+  <svg class="pointer-events-none absolute -top-6 end-0 hidden w-64 text-sprout lg:block" viewBox="0 0 200 160" aria-hidden="true" focusable="false">
+    <g fill="currentColor"><path d="M200 10C150 30 110 60 70 120" fill="none" stroke="#c9dbbf" stroke-width="2"/><ellipse cx="170" cy="16" rx="20" ry="8" transform="rotate(-25 170 16)"/><ellipse cx="140" cy="40" rx="20" ry="8" transform="rotate(-40 140 40)"/><ellipse cx="128" cy="22" rx="16" ry="7" transform="rotate(10 128 22)"/><ellipse cx="108" cy="66" rx="20" ry="8" transform="rotate(-50 108 66)"/><ellipse cx="96" cy="48" rx="15" ry="6" transform="rotate(5 96 48)"/><ellipse cx="82" cy="96" rx="18" ry="7" transform="rotate(-60 82 96)"/></g>
+  </svg>
+
+  <div class="container-page relative grid gap-10 pb-12 pt-8 md:pt-12 lg:grid-cols-12 lg:gap-12 lg:pb-16">
+    <div class="lg:col-span-8">
+      <h1 id="hero-title" class="flex flex-col gap-2">
+        <span class="eyebrow">משתלת הגבעה הירוקה · חולון</span>
+        <span class="text-[2rem] leading-tight md:text-[2.75rem]">מה פורח עכשיו?</span>
+      </h1>
+      <p class="mt-3 max-w-xl text-lg text-ink-soft">
+        לוח העונות של המשתלה: מה כדאי לשתול החודש בגינה, באדנית ובמרפסת, לפי האקלים של מישור החוף.
+      </p>
+
+      {MONTHS.map((m) => (
+        <div data-month-panel={m.index} hidden={m.index !== buildMonth} class="mt-7">
+          <p class="flex flex-wrap items-end gap-x-4 gap-y-1" aria-live="polite">
+            <span class="font-serif text-[4.25rem] font-bold leading-[0.9] text-pine md:text-[6.5rem]">{m.name}</span>
+            <span class="mb-2 inline-flex items-center gap-1.5 rounded-full bg-sprout px-3 py-1 text-base font-bold text-pine">
+              <span class="h-2 w-2 rounded-full bg-moss" aria-hidden="true"></span>
+              {m.season}
+            </span>
+          </p>
+
+          <div class="mt-6 hidden gap-2 [.js_&]:flex md:[.js_&]:hidden" role="tablist" aria-label={`קבוצות שתילה ל${m.name}`}>
+            {groups.map((g, i) => (
+              <button
+                type="button"
+                role="tab"
+                id={`tab-${m.index}-${g.key}`}
+                aria-controls={`panel-${m.index}-${g.key}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                tabindex={i === 0 ? 0 : -1}
+                class="min-h-11 flex-1 rounded-full border-2 border-pine px-2 text-[0.9375rem] font-bold text-pine transition-colors aria-selected:bg-pine aria-selected:text-white"
+                data-tab={g.key}
+              >
+                {g.label}
+              </button>
+            ))}
+          </div>
+
+          <div class="mt-4 grid gap-4 md:mt-6 md:grid-cols-3">
+            {groups.map((g, i) => (
+              <div
+                id={`panel-${m.index}-${g.key}`}
+                class:list={['plant-tag animate-sprout p-5 pt-4', i !== 0 && 'max-md:[.js_&]:hidden']}
+                role="tabpanel"
+                aria-labelledby={`tab-${m.index}-${g.key}`}
+                data-tab-panel={g.key}
+                style={`animation-delay: ${i * 70}ms`}
+              >
+                <h2 class="flex items-center gap-2 font-sans text-lg font-bold text-moss">
+                  <Icon name={g.icon} size={22} />
+                  {g.label}
+                </h2>
+                <ul class="mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5 md:grid-cols-1 xl:grid-cols-2">
+                  {m[g.key].map((item) => (
+                    <li class="flex items-start gap-2 font-serif text-[1.125rem] leading-snug text-ink">
+                      <svg viewBox="0 0 12 12" class="mt-[0.45em] h-2.5 w-2.5 shrink-0 text-moss" aria-hidden="true"><path d="M1 11C1 5 5 1 11 1 11 7 7 11 1 11Z" fill="currentColor"/></svg>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <p class="mt-5 flex max-w-3xl gap-3 rounded-lg border-s-4 border-clay bg-sprout-soft p-4 text-[1.0625rem]">
+            <Icon name="leaf" size={24} class="mt-0.5 shrink-0 text-moss" />
+            <span><strong class="text-pine">הטיפ של {m.name}:</strong> {m.tip}</span>
+          </p>
+        </div>
+      ))}
+
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="#visit" class="btn btn-bloom">
+          בואו לבחור שתילים
+          <Icon name="arrow" size={20} />
+        </a>
+        <a href={waLink('שלום, יש לי שאלה על שתילה בעונה הזו')} target="_blank" rel="noopener" class="btn btn-outline">
+          <Icon name="whatsapp" size={20} />
+          שאלה על שתילה? כתבו לנו
+        </a>
+      </div>
+    </div>
+
+    <aside class="flex flex-col gap-6 lg:col-span-4 lg:pt-16" aria-label="על המשתלה">
+      <PhotoFrame photo={1} fallback="nursery" caption="במשתלה, הלוחמים 47" captionMeta="חולון" eager aspect="4/3" sizes="(min-width: 1024px) 380px, 92vw" class="max-w-md rotate-[-1.2deg] max-lg:mx-auto" />
+      <div class="max-w-md rounded-lg border border-line bg-mist p-5 max-lg:mx-auto max-lg:w-full">
+        <p class="flex items-center gap-2 font-serif text-3xl font-bold text-pine">
+          {BUSINESS.rating.value}
+          <span class="flex text-bloom" aria-hidden="true">
+            {[0, 1, 2, 3, 4].map(() => <Icon name="star" size={18} />)}
+          </span>
+        </p>
+        <p class="mt-1 text-base text-ink-soft">
+          ציון {BUSINESS.rating.value} מתוך 10 על סמך {BUSINESS.rating.count} ביקורות ב{BUSINESS.rating.source}
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- סרגל חודשים -->
+  <div class="border-t border-line bg-mist">
+    <div class="container-page py-4">
+      <p id="months-label" class="mb-2 text-[0.9375rem] font-semibold text-ink-soft">לוח השנה: בחרו חודש כדי לראות מה שותלים בו</p>
+      <ul class="-mx-1 flex snap-x gap-1.5 overflow-x-auto px-1 pb-1" aria-labelledby="months-label">
+        {MONTHS.map((m) => (
+          <li class="snap-start">
+            <button
+              type="button"
+              data-month-btn={m.index}
+              aria-pressed={m.index === buildMonth ? 'true' : 'false'}
+              aria-label={`${m.name}${m.index === buildMonth ? ' (החודש)' : ''}`}
+              class="relative flex h-11 min-w-[3.6rem] items-center justify-center rounded-full border border-line bg-white px-3 text-[0.9375rem] font-semibold text-ink transition-colors duration-150 hover:border-moss hover:text-pine aria-pressed:border-pine aria-pressed:bg-pine aria-pressed:text-white"
+            >
+              {m.short}
+              <span data-now-dot class:list={['absolute -top-0.5 end-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-bloom', m.index !== buildMonth && 'hidden']} aria-hidden="true"></span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { MONTHS } from '../data/seasons';
+
+  const root = document.querySelector<HTMLElement>('[data-season-board]');
+  if (root) {
+    const month = Number(
+      new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jerusalem', month: 'numeric' }).format(new Date()),
+    ) - 1;
+    const panels = root.querySelectorAll<HTMLElement>('[data-month-panel]');
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-month-btn]');
+
+    const show = (index: number) => {
+      panels.forEach((p) => (p.hidden = Number(p.dataset.monthPanel) !== index));
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.monthBtn) === index)));
+    };
+
+    // סימון החודש האמיתי (גם אם האתר נבנה בחודש אחר)
+    buttons.forEach((b) => {
+      const i = Number(b.dataset.monthBtn);
+      b.querySelector('[data-now-dot]')?.classList.toggle('hidden', i !== month);
+      b.setAttribute('aria-label', `${MONTHS[i].name}${i === month ? ' (החודש)' : ''}`);
+      b.addEventListener('click', () => show(i));
+    });
+    if (Number(root.dataset.buildMonth) !== month) show(month);
+
+    // טאבים במובייל: בחירה בלחיצה ובחצים
+    panels.forEach((panel) => {
+      const tabs = [...panel.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+      const select = (tab: HTMLButtonElement) => {
+        tabs.forEach((t) => {
+          const on = t === tab;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          panel.querySelector(`#${t.getAttribute('aria-controls')}`)?.classList.toggle('max-md:[.js_&]:hidden', !on);
+        });
+      };
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => select(tab));
+        tab.addEventListener('keydown', (e) => {
+          // RTL: חץ שמאלה = הבא
+          const dir = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0;
+          if (!dir) return;
+          const next = tabs[(i + dir + tabs.length) % tabs.length];
+          select(next);
+          next.focus();
+        });
+      });
+    });
+  }
+</script>

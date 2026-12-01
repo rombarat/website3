@@ -1,0 +1,112 @@
+---
+// איורים בוטניים מקוריים בסגנון אחיד: קו ירוק אורן, מילוי ירוק נבט, פריחה בבוגנוויליה ועציצים בטרקוטה.
+export type BotanicalVariant = 'nursery' | 'bouquet' | 'garden' | 'succulents' | 'tree' | 'herbs';
+interface Props {
+  variant: BotanicalVariant;
+  class?: string;
+  title?: string;
+}
+const { variant, class: className = '', title } = Astro.props;
+
+const PINE = '#1e3b2b';
+const SPROUT = '#d6ebc4';
+const SOFT = '#e8f3de';
+const BLOOM = '#b3245f';
+const CLAY = '#b85c38';
+
+/** עלה: נקודת בסיס, אורך, זווית במעלות. */
+function leaf(x: number, y: number, len: number, angle: number, fill = SPROUT) {
+  const w = len * 0.3;
+  return `<g transform="translate(${x} ${y}) rotate(${angle})"><path d="M0 0C${len * 0.3} ${-w} ${len * 0.72} ${-w} ${len} 0C${len * 0.72} ${w} ${len * 0.3} ${w} 0 0Z" fill="${fill}"/><path d="M${len * 0.08} 0H${len * 0.82}" stroke-width="1.5"/></g>`;
+}
+function flower(x: number, y: number, r: number, color = BLOOM) {
+  const petals = [0, 72, 144, 216, 288]
+    .map((a) => {
+      const rad = (a * Math.PI) / 180;
+      return `<circle cx="${(x + Math.cos(rad) * r).toFixed(1)}" cy="${(y + Math.sin(rad) * r).toFixed(1)}" r="${r * 0.85}" fill="${color}"/>`;
+    })
+    .join('');
+  return `${petals}<circle cx="${x}" cy="${y}" r="${r * 0.55}" fill="#f6e3a1"/>`;
+}
+function pot(cx: number, top: number, w: number, h: number) {
+  const b = w * 0.14;
+  return `<path d="M${cx - w / 2} ${top}h${w}l${-b} ${h}h${-(w - 2 * b)}Z" fill="${CLAY}"/><rect x="${cx - w / 2 - 4}" y="${top - 8}" width="${w + 8}" height="10" rx="3" fill="${CLAY}"/>`;
+}
+function rosette(cx: number, cy: number, r: number) {
+  let s = '';
+  for (let i = 0; i < 8; i++) s += leaf(cx, cy, r, i * 45 - 90, i % 2 ? SPROUT : SOFT);
+  for (let i = 0; i < 6; i++) s += leaf(cx, cy, r * 0.55, i * 60 - 60, SPROUT);
+  return s;
+}
+
+let art = '';
+if (variant === 'nursery') {
+  art += `<path d="M30 236h340" stroke-width="2"/><path d="M40 196h320v10H40Z" fill="${SOFT}"/><path d="M60 206v30M340 206v30M200 206v30" stroke-width="2"/>`;
+  // עציץ 1: צמח עלים
+  art += `<path d="M80 150V110M80 135l-22-22M80 128l24-26M80 118l-6-34" />`;
+  art += leaf(80, 110, 34, -90) + leaf(80, 135, 30, -140) + leaf(80, 128, 32, -40) + leaf(74, 90, 26, -110);
+  art += pot(80, 158, 54, 38);
+  // עציץ 2: פרחים
+  art += `<path d="M160 152c-4-26-14-40-22-52M160 152c0-30 2-50 6-62M160 152c6-24 16-36 26-44"/>`;
+  art += leaf(156, 132, 24, -150) + leaf(164, 128, 24, -30);
+  art += flower(138, 96, 7) + flower(166, 86, 8) + flower(188, 104, 6.5);
+  art += pot(162, 158, 50, 38);
+  // עציץ 3: קקטוס
+  art += `<path d="M232 158V92a12 12 0 0 1 24 0v66" fill="${SPROUT}"/><path d="M232 128h-10a10 10 0 0 1-10-10v-12" fill="none"/><path d="M256 118h10a10 10 0 0 0 10-10v-14" fill="none"/><path d="M244 98v52M238 104v4M250 112v4M238 132v4"/>`;
+  art += flower(244, 80, 5);
+  art += pot(244, 158, 52, 38);
+  // עציץ 4: עשבי תבלין
+  art += `<path d="M322 158c-2-30-10-46-18-58M322 158c0-34 4-54 10-66M322 158c4-26 12-40 20-50"/>`;
+  for (let i = 0; i < 5; i++) art += leaf(306 + i * 2, 108 + i * 10, 16, -170 + i * 6) + leaf(334 - i, 100 + i * 11, 16, -20 - i * 4);
+  art += pot(322, 158, 50, 38);
+  art += leaf(20, 300, 90, -60) + leaf(380, 300, 80, -120);
+} else if (variant === 'bouquet') {
+  art += `<path d="M200 262 140 140h120Z" fill="${SOFT}"/><path d="M170 140l30 122M230 140l-30 122" stroke-width="1"/>`;
+  art += `<path d="M178 200c18 6 26 6 44 0" stroke="${BLOOM}" stroke-width="3"/><path d="M200 200l-12 26M200 200l12 26" stroke="${BLOOM}" stroke-width="3"/>`;
+  art += `<path d="M200 150 168 84M200 150l2-82M200 150l34-70M200 150l-54-44M200 150l58-46"/>`;
+  art += leaf(170, 140, 50, -150) + leaf(230, 140, 50, -30) + leaf(188, 120, 40, -115) + leaf(212, 118, 40, -65);
+  art += flower(168, 84, 13) + flower(202, 62, 14) + flower(234, 82, 12) + flower(146, 108, 10, CLAY) + flower(258, 106, 10, CLAY);
+  art += flower(186, 104, 7, '#ffffff') + flower(220, 100, 7, '#ffffff');
+} else if (variant === 'garden') {
+  art += `<circle cx="320" cy="62" r="26" fill="#f6e3a1"/>`;
+  art += `<path d="M30 252h340" stroke-width="2"/><path d="M60 214h280v38H60Z" fill="${CLAY}"/><path d="M60 214h280" stroke-width="2"/>`;
+  for (let i = 0; i < 7; i++) {
+    const x = 84 + i * 39;
+    art += `<path d="M${x} 214v-22"/>` + leaf(x, 198, 22, -150) + leaf(x, 196, 22, -30);
+    if (i % 2 === 0) art += flower(x, 184, 5);
+  }
+  art += `<path d="M110 152V92" stroke-width="2"/><path d="M110 46a30 30 0 0 1 30 30 24 24 0 0 1-14 22H94a24 24 0 0 1-14-22 30 30 0 0 1 30-30Z" fill="${SPROUT}"/>`;
+  art += `<circle cx="100" cy="72" r="4" fill="${CLAY}" stroke="none"/><circle cx="122" cy="66" r="4" fill="${CLAY}" stroke="none"/><circle cx="116" cy="88" r="4" fill="${CLAY}" stroke="none"/>`;
+  art += `<path d="M104 152h12"/>`;
+} else if (variant === 'succulents') {
+  art += `<path d="M90 190h220c-8 44-50 66-110 66S98 234 90 190Z" fill="${CLAY}"/><path d="M84 190h232" stroke-width="2"/>`;
+  art += rosette(150, 178, 34) + rosette(238, 172, 42) + rosette(196, 186, 24);
+  art += `<path d="M290 190v-58a10 10 0 0 1 20 0v58" fill="${SPROUT}"/>` + flower(300, 116, 5);
+  art += leaf(40, 280, 70, -50) + leaf(360, 280, 70, -130);
+} else if (variant === 'tree') {
+  art += `<path d="M40 252h320" stroke-width="2"/><path d="M200 252V150M200 196l-28-26M200 182l30-24" stroke-width="2.5"/>`;
+  art += `<path d="M200 48c52 0 86 34 86 72 0 30-22 46-46 46H160c-24 0-46-16-46-46 0-38 34-72 86-72Z" fill="${SPROUT}"/>`;
+  [[160, 96], [208, 80], [244, 112], [184, 132], [228, 146], [150, 136]].forEach(([x, y]) => {
+    art += `<circle cx="${x}" cy="${y}" r="8" fill="${CLAY}"/><path d="M${x} ${y - 8}l3-5"/>`;
+  });
+  art += leaf(70, 252, 40, -120) + leaf(330, 252, 40, -60);
+} else if (variant === 'herbs') {
+  art += `<path d="M60 200h280v44a10 10 0 0 1-10 10H70a10 10 0 0 1-10-10Z" fill="${CLAY}"/><rect x="54" y="192" width="292" height="12" rx="4" fill="${CLAY}"/>`;
+  [100, 170, 240, 305].forEach((x, k) => {
+    art += `<path d="M${x} 192c-2-34-10-52-18-66M${x} 192c0-40 3-62 8-76M${x} 192c4-30 12-46 20-58"/>`;
+    for (let i = 0; i < 5; i++) art += leaf(x - 16 + i * 2, 132 + i * 11, 15 + (k % 2) * 4, -168 + i * 6) + leaf(x + 10 - i, 124 + i * 12, 15 + (k % 2) * 4, -18 - i * 4);
+  });
+}
+---
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 400 300"
+  class={className}
+  role={title ? 'img' : undefined}
+  aria-label={title}
+  aria-hidden={title ? undefined : 'true'}
+  focusable="false"
+>
+  <rect width="400" height="300" fill="#f3f8f0" />
+  <g fill="none" stroke={PINE} stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" set:html={art} />
+</svg>

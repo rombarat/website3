@@ -1,0 +1,15 @@
+---
+import { BUSINESS, MAPS_QUERY } from '../config';
+interface Props { class?: string }
+const { class: className = '' } = Astro.props;
+const src = `https://maps.google.com/maps?q=${MAPS_QUERY}&hl=he&z=16&output=embed`;
+---
+<div class:list={['specimen pb-2.5', className]}>
+  <iframe
+    src={src}
+    title={`מפה: ${BUSINESS.name}, ${BUSINESS.street} ${BUSINESS.city}`}
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    class="block aspect-[4/3] w-full rounded-[0.25rem] border-0 md:aspect-[16/11]"
+  ></iframe>
+</div>

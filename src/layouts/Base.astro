@@ -1,0 +1,100 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import { BUSINESS, HOURS, SITE_URL, FACEBOOK_URL, INSTAGRAM_URL, GOOGLE_MAPS_URL } from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+  /** כותרת מלאה בלי תוספת שם העסק */
+  rawTitle?: boolean;
+}
+const { title, description, rawTitle = false } = Astro.props;
+const fullTitle = rawTitle ? title : `${title} | ${BUSINESS.name}, חולון`;
+const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+const ogImage = new URL('/og.png', SITE_URL).href;
+
+const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const groups = new Map<string, string[]>();
+for (const h of HOURS) {
+  if (!h.open || !h.close) continue;
+  const key = `${h.open}-${h.close}`;
+  groups.set(key, [...(groups.get(key) ?? []), dayNames[h.day]]);
+}
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'GardenStore',
+  '@id': `${SITE_URL}/#store`,
+  name: BUSINESS.name,
+  description: `${BUSINESS.tagline}. משתלה משפחתית בחולון מאז ${BUSINESS.founded}: פרחי עונה, צמחי חוץ ובר, עצי פרי, חנות פרחים, כדים ואדניות, דשא מוכן, הקמת גינה וייעוץ.`,
+  url: SITE_URL,
+  image: ogImage,
+  logo: new URL('/favicon.svg', SITE_URL).href,
+  telephone: BUSINESS.phones.map((p) => p.tel),
+  email: BUSINESS.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: BUSINESS.street,
+    addressLocality: BUSINESS.city,
+    postalCode: BUSINESS.zip,
+    addressCountry: 'IL',
+  },
+  hasMap: GOOGLE_MAPS_URL,
+  openingHoursSpecification: [...groups.entries()].map(([key, days]) => {
+    const [opens, closes] = key.split('-');
+    return { '@type': 'OpeningHoursSpecification', dayOfWeek: days, opens, closes };
+  }),
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: BUSINESS.rating.value,
+    bestRating: 10,
+    worstRating: 1,
+    ratingCount: BUSINESS.rating.count,
+  },
+  knowsLanguage: ['he', 'en', 'ru'],
+  areaServed: 'חולון',
+  ...(FACEBOOK_URL || INSTAGRAM_URL ? { sameAs: [FACEBOOK_URL, INSTAGRAM_URL].filter(Boolean) } : {}),
+};
+---
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#1e3b2b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="he_IL" />
+    <meta property="og:site_name" content={BUSINESS.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${BUSINESS.name}, משתלה בחולון`} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body class="min-h-screen antialiased">
+    <a href="#main" class="skip-link">דילוג לתוכן הראשי</a>
+    <Header />
+    <main id="main" tabindex="-1" class="outline-none">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFloat />
+  </body>
+</html>

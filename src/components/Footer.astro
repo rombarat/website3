@@ -1,0 +1,68 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { BUSINESS, HOURS, NAV, FACEBOOK_URL, INSTAGRAM_URL, fullAddress, GOOGLE_MAPS_URL } from '../config';
+const year = new Date().getFullYear();
+---
+<footer class="on-dark mt-24 bg-pine text-white">
+  <div class="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+    <div>
+      <div class="flex items-center gap-3">
+        <Logo size={46} />
+        <span class="font-serif text-2xl font-bold text-white">{BUSINESS.name}</span>
+      </div>
+      <p class="mt-4 max-w-xs text-white/85">{BUSINESS.tagline}. משתלה משפחתית בחולון מאז {BUSINESS.founded}.</p>
+      {(FACEBOOK_URL || INSTAGRAM_URL) && (
+        <ul class="mt-5 flex gap-3">
+          {FACEBOOK_URL && (
+            <li><a href={FACEBOOK_URL} target="_blank" rel="noopener" class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 hover:bg-white/20" aria-label="פייסבוק (נפתח בחלון חדש)"><Icon name="facebook" size={20} /></a></li>
+          )}
+          {INSTAGRAM_URL && (
+            <li><a href={INSTAGRAM_URL} target="_blank" rel="noopener" class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 hover:bg-white/20" aria-label="אינסטגרם (נפתח בחלון חדש)"><Icon name="instagram" size={20} /></a></li>
+          )}
+        </ul>
+      )}
+    </div>
+
+    <div>
+      <h2 class="font-sans text-base font-bold text-sprout">יצירת קשר</h2>
+      <ul class="mt-3 space-y-2">
+        {BUSINESS.phones.map((p) => (
+          <li><a href={`tel:${p.tel}`} class="inline-flex min-h-11 items-center gap-2 hover:underline"><Icon name="phone" size={18} /><span dir="ltr">{p.display}</span></a></li>
+        ))}
+        <li><a href={`mailto:${BUSINESS.email}`} class="inline-flex min-h-11 items-center gap-2 break-all hover:underline"><Icon name="mail" size={18} />{BUSINESS.email}</a></li>
+        <li><a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 hover:underline"><Icon name="pin" size={18} />{fullAddress} ({BUSINESS.landmark})</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-sans text-base font-bold text-sprout">שעות פתיחה</h2>
+      <ul class="mt-3 space-y-1.5 text-white/90">
+        <li>א׳–ה׳: <span dir="ltr">{HOURS[0].open}–{HOURS[0].close}</span></li>
+        <li>ו׳: <span dir="ltr">{HOURS[5].open}–{HOURS[5].close}</span></li>
+        <li>שבת: סגור</li>
+      </ul>
+      <p class="mt-3 text-[0.9375rem] text-white/80">שירות גם באנגלית וברוסית</p>
+    </div>
+
+    <nav aria-label="ניווט בתחתית העמוד">
+      <h2 class="font-sans text-base font-bold text-sprout">באתר</h2>
+      <ul class="mt-3 space-y-1">
+        {NAV.slice(1).map((item) => (
+          <li><a href={item.href} class="inline-flex min-h-10 items-center hover:underline">{item.label}</a></li>
+        ))}
+        <li><a href="/accessibility/" class="inline-flex min-h-10 items-center hover:underline">הצהרת נגישות</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="border-t border-white/15">
+    <div class="container-page flex flex-col gap-2 py-5 text-sm text-white/75 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {BUSINESS.name}. כל הזכויות שמורות.</p>
+      <p>
+        עיצוב ופיתוח:
+        <a href="https://romonepagermaker.com" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-white">רום באראט</a>
+      </p>
+    </div>
+  </div>
+</footer>

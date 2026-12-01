@@ -1,0 +1,63 @@
+---
+// טבלת שעות. היום הנוכחי וסטטוס "פתוח עכשיו" מחושבים בדפדפן לפי שעון ישראל.
+import { HOURS } from '../config';
+interface Props { dark?: boolean; compact?: boolean }
+const { dark = false, compact = false } = Astro.props;
+---
+<div data-hours class={dark ? 'on-dark' : ''}>
+  <p
+    data-hours-status
+    class:list={[
+      'mb-3 inline-flex min-h-7 items-center gap-2 rounded-full px-3 py-0.5 text-[0.9375rem] font-bold empty:hidden',
+      dark ? 'bg-white/10 text-white' : 'bg-sprout text-pine',
+    ]}
+    aria-live="polite"
+  ></p>
+  <table class="w-full border-collapse text-start">
+    <caption class="sr-only">שעות פתיחה</caption>
+    <tbody>
+      {HOURS.map((h) => (
+        <tr
+          data-day={h.day}
+          class:list={[
+            'border-b last:border-b-0',
+            dark ? 'border-white/15' : 'border-line',
+          ]}
+        >
+          <th scope="row" class:list={['py-2 pe-4 text-start font-semibold', compact ? 'text-base' : '']}>
+            יום {h.label}
+          </th>
+          <td class:list={['py-2 text-end tabular-nums', compact ? 'text-base' : '']}>
+            {h.open ? <span dir="ltr">{h.open}–{h.close}</span> : <span>סגור</span>}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class:list={['mt-3 text-[0.9375rem]', dark ? 'text-white/80' : 'text-ink-soft']}>
+    בערבי חג ובחגים השעות עשויות להשתנות. מומלץ להתקשר לפני שמגיעים.
+  </p>
+</div>
+
+<script>
+  import { HOURS } from '../config';
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Jerusalem', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false,
+  }).formatToParts(new Date());
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+  const now = `${get('hour').replace('24', '00')}:${get('minute')}`;
+  const today = HOURS.find((h) => h.day === day);
+
+  document.querySelectorAll<HTMLElement>('[data-hours]').forEach((root) => {
+    const row = root.querySelector<HTMLElement>(`tr[data-day="${day}"]`);
+    if (row) {
+      row.classList.add('font-bold');
+      row.querySelector('th')?.insertAdjacentHTML('beforeend', ' <span class="text-sm font-semibold opacity-80">(היום)</span>');
+    }
+    const status = root.querySelector<HTMLElement>('[data-hours-status]');
+    if (!status || !today) return;
+    const open = today.open && today.close && now >= today.open && now < today.close;
+    status.textContent = open ? `פתוח עכשיו, עד ${today.close}` : 'סגור כרגע';
+  });
+</script>

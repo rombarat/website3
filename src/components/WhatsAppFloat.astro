@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+import { waLink } from '../config';
+---
+<a
+  href={waLink('שלום, הגעתי מהאתר של משתלת הגבעה הירוקה ואשמח לעזרה')}
+  target="_blank"
+  rel="noopener"
+  class="group fixed bottom-5 end-5 z-50 inline-flex h-14 items-center gap-2 rounded-full bg-[#1f7a43] ps-4 pe-4 text-white shadow-[0_10px_25px_-8px_rgb(22_45_32/0.6)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#186536] md:pe-5"
+  aria-label="שליחת הודעת וואטסאפ למשתלה (נפתח בחלון חדש)"
+>
+  <Icon name="whatsapp" size={26} />
+  <span class="hidden text-base font-bold md:inline">וואטסאפ</span>
+</a>

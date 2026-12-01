@@ -1,0 +1,13 @@
+---
+// סמל: גבעה ירוקה ונבט עליה
+interface Props { class?: string; size?: number }
+const { class: className = '', size = 40 } = Astro.props;
+---
+<svg viewBox="0 0 48 48" width={size} height={size} class={className} aria-hidden="true" focusable="false">
+  <circle cx="24" cy="24" r="23" fill="#d6ebc4" />
+  <path d="M3.5 33C9 25.5 16 22 24 22s15 3.5 20.5 11A23 23 0 0 1 3.5 33Z" fill="#1e3b2b" />
+  <path d="M24 22V11" stroke="#1e3b2b" stroke-width="2.2" stroke-linecap="round" />
+  <path d="M24 15c-1.8-4-5.2-5.4-8.6-4.6 1.2 3.6 4.6 5.4 8.6 4.6Z" fill="#3f6b34" />
+  <path d="M24 13.4c1.6-3.4 4.8-4.8 7.8-4 -1 3.2-4.2 4.8-7.8 4Z" fill="#3f6b34" />
+  <circle cx="31" cy="9" r="2.4" fill="#b3245f" />
+</svg>

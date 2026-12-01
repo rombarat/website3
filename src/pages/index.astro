@@ -1,0 +1,198 @@
+---
+import Base from '../layouts/Base.astro';
+import SeasonBoard from '../components/SeasonBoard.astro';
+import Icon from '../components/Icon.astro';
+import PhotoFrame from '../components/PhotoFrame.astro';
+import Hours from '../components/Hours.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import { CATEGORIES, REVIEWS } from '../data/content';
+import { BUSINESS, fullAddress, GOOGLE_MAPS_URL, WAZE_URL } from '../config';
+
+const [featured, ...others] = [REVIEWS[0], REVIEWS[1], REVIEWS[2], REVIEWS[3], REVIEWS[4]];
+
+const services = [
+  {
+    n: '01',
+    title: 'הקמת גינה וייעוץ',
+    text: 'מגינה חדשה בחצר ועד אדניות במרפסת: מגיעים לשטח, מתאימים צמחים לשמש, לצל ולזמן שיש לכם, ושותלים.',
+    href: '/garden/',
+    cta: 'לבקשת ייעוץ',
+    icon: 'spade',
+  },
+  {
+    n: '02',
+    title: 'זרים ועיצוב אירועים',
+    text: 'חנות פרחים בתוך המשתלה: זרים בעיצוב אישי, ועיצוב והפקת אירועים.',
+    href: '/flowers/',
+    cta: 'לזרים ולאירועים',
+    icon: 'bouquet',
+  },
+  {
+    n: '03',
+    title: 'משלוחים',
+    text: 'משלוחי זרים ומתנות, גם לבתי חולים. אין אגרטל? נמצא פתרון.',
+    href: '/flowers/#delivery',
+    cta: 'לפרטים על משלוחים',
+    icon: 'truck',
+  },
+] as const;
+---
+<Base
+  title="משתלת הגבעה הירוקה | משתלה בחולון מאז שנות ה-80"
+  rawTitle
+  description="משתלה משפחתית בחולון, מול משרד הרישוי: פרחי עונה, צמחי חוץ ובר, עצי פרי, סוקולנטים, כדים ואדניות, דשא מוכן, חנות פרחים, הקמת גינה ומשלוחים. ציון 9.4 ב-567 ביקורות."
+>
+  <SeasonBoard />
+
+  <!-- מאז שנות ה-80 -->
+  <section class="container-page py-16 md:py-20" aria-labelledby="since-title">
+    <div class="grid items-center gap-8 md:grid-cols-[auto_1fr] md:gap-12">
+      <div class="flex items-center gap-4 md:flex-col md:items-start md:gap-1">
+        <span class="font-serif text-6xl font-bold leading-none text-moss md:text-8xl" aria-hidden="true">80׳</span>
+        <span class="text-base font-bold text-ink-soft">משתלה משפחתית</span>
+      </div>
+      <div>
+        <h2 id="since-title" class="text-3xl md:text-[2.5rem]">מאז אמצע שנות ה-80, באותה פינה בחולון</h2>
+        <p class="mt-4 max-w-3xl text-lg md:text-xl">
+          הגבעה הירוקה היא משתלה שכונתית ומשפחתית {BUSINESS.landmark}. כבר עשרות שנים אנחנו עוזרים לשכנים לבחור צמחים
+          שיצליחו אצלם: בגינה, במרפסת ובאדנית ליד החלון. ובמילים שלנו: <em class="font-serif not-italic text-pine">״{BUSINESS.tagline}״.</em>
+        </p>
+        <a href="/about/" class="link mt-4 inline-flex items-center gap-1.5">עוד עלינו <Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- קטגוריות -->
+  <section class="border-y border-line bg-white py-16 md:py-20" aria-labelledby="cats-title">
+    <div class="container-page">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="eyebrow">מה תמצאו אצלנו</span>
+          <h2 id="cats-title" class="mt-2 text-3xl md:text-[2.5rem]">כל המשתלה, במקום אחד</h2>
+        </div>
+        <a href="/nursery/" class="link inline-flex items-center gap-1.5">לכל הקטגוריות <Icon name="arrow" size={18} /></a>
+      </div>
+      <ul class="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        {CATEGORIES.map((c) => (
+          <li>
+            <a
+              href={`/nursery/#${c.id}`}
+              class="plant-tag group flex h-full flex-col p-4 pt-5 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-moss sm:p-5 sm:pt-6"
+            >
+              <span class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-sprout-soft text-moss transition-colors group-hover:bg-sprout">
+                <Icon name={c.icon} size={32} />
+              </span>
+              <span class="mt-4 font-serif text-xl font-bold leading-tight text-pine sm:text-[1.375rem]">{c.title}</span>
+              <span class="mt-1.5 text-[0.9375rem] leading-snug text-ink-soft sm:text-base">{c.short}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ביקורות -->
+  <section class="on-dark bg-pine py-16 text-white md:py-24" aria-labelledby="reviews-title">
+    <div class="container-page grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <h2 id="reviews-title" class="text-3xl text-white md:text-[2.5rem]">מה אומרים עלינו</h2>
+        <p class="mt-6 flex items-end gap-3">
+          <span class="font-serif text-7xl font-bold leading-none text-white md:text-8xl">{BUSINESS.rating.value}</span>
+          <span class="mb-2 text-lg text-white/85">מתוך 10</span>
+        </p>
+        <p class="mt-3 flex gap-1 text-[#f2a7c6]" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map(() => <Icon name="star" size={22} />)}
+        </p>
+        <p class="mt-3 text-lg text-white/90">
+          על סמך <strong>{BUSINESS.rating.count} ביקורות</strong> של לקוחות ב{BUSINESS.rating.source}
+        </p>
+        <a href={BUSINESS.rating.url} target="_blank" rel="noopener" class="mt-4 inline-flex min-h-11 items-center gap-1.5 font-semibold text-sprout underline underline-offset-4 hover:text-white">
+          לכל הביקורות באיזי <span class="sr-only">(נפתח בחלון חדש)</span>
+        </a>
+      </div>
+
+      <div class="lg:col-span-8">
+        <figure class="border-s-4 border-sprout ps-5 md:ps-8">
+          <blockquote class="font-serif text-2xl leading-snug text-white md:text-[2rem]">
+            <p>״{featured.text}״</p>
+          </blockquote>
+          <figcaption class="mt-4 font-bold text-sprout">{featured.name}</figcaption>
+        </figure>
+        <ul class="mt-12 grid gap-8 md:grid-cols-2">
+          {others.map((r) => (
+            <li>
+              <figure>
+                <blockquote class="text-lg leading-relaxed text-white/90"><p>״{r.text}״</p></blockquote>
+                <figcaption class="mt-2 font-bold text-sprout">{r.name}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- שירותים -->
+  <section class="container-page py-16 md:py-24" aria-labelledby="services-title">
+    <span class="eyebrow">מעבר לצמחים</span>
+    <h2 id="services-title" class="mt-2 text-3xl md:text-[2.5rem]">שירותים</h2>
+    <div class="mt-10 grid items-start gap-10 lg:grid-cols-12">
+      <ol class="divide-y divide-line border-y border-line lg:col-span-7">
+        {services.map((s) => (
+          <li class="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 py-7 md:gap-x-8">
+            <span class="font-serif text-3xl font-bold leading-none text-clay md:text-4xl" aria-hidden="true">{s.n}</span>
+            <div>
+              <h3 class="flex items-center gap-2 text-2xl">
+                <Icon name={s.icon} size={26} class="text-moss" />
+                {s.title}
+              </h3>
+              <p class="mt-2 max-w-xl text-lg">{s.text}</p>
+              <a href={s.href} class="link mt-3 inline-flex min-h-11 items-center gap-1.5">{s.cta} <Icon name="arrow" size={18} /></a>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="grid grid-cols-2 gap-4 lg:col-span-5 lg:pt-6">
+        <PhotoFrame photo={2} fallback="bouquet" caption="זרים מהחנות" aspect="3/4" class="rotate-[1deg]" sizes="(min-width: 1024px) 230px, 45vw" />
+        <PhotoFrame photo={3} fallback="garden" caption="גינה בעונה" aspect="3/4" class="mt-10 rotate-[-1deg]" sizes="(min-width: 1024px) 230px, 45vw" />
+      </div>
+    </div>
+  </section>
+
+  <!-- שעות ואיך מגיעים -->
+  <section id="visit" class="scroll-mt-24 border-t border-line bg-white py-16 md:py-24" aria-labelledby="visit-title">
+    <div class="container-page">
+      <span class="eyebrow">בואו לבקר</span>
+      <h2 id="visit-title" class="mt-2 text-3xl md:text-[2.5rem]">שעות פתיחה ואיך מגיעים</h2>
+      <div class="mt-10 grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <h3 class="flex items-center gap-2 font-sans text-xl font-bold text-pine"><Icon name="clock" size={22} class="text-moss" /> שעות פתיחה</h3>
+          <div class="mt-4"><Hours /></div>
+        </div>
+        <div class="lg:col-span-3">
+          <h3 class="flex items-center gap-2 font-sans text-xl font-bold text-pine"><Icon name="pin" size={22} class="text-moss" /> הכתובת</h3>
+          <p class="mt-4 font-serif text-2xl font-bold text-pine">{fullAddress}</p>
+          <p class="mt-1 text-lg">{BUSINESS.landmark}</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <a href={WAZE_URL} target="_blank" rel="noopener" class="btn btn-pine !min-h-11 text-base"><Icon name="car" size={20} />ניווט ב-Waze</a>
+            <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener" class="btn btn-outline !min-h-11 text-base">Google Maps</a>
+          </div>
+          <ul class="mt-6 space-y-1">
+            {BUSINESS.phones.map((p) => (
+              <li>
+                <a href={`tel:${p.tel}`} class="inline-flex min-h-11 items-center gap-2 text-lg font-semibold text-pine hover:text-moss">
+                  <Icon name="phone" size={20} class="text-moss" />
+                  <span dir="ltr">{p.display}</span>
+                  <span class="text-base font-normal text-ink-soft">({p.label})</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="lg:col-span-5">
+          <MapEmbed />
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
